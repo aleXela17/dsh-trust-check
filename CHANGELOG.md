@@ -16,7 +16,7 @@ Each release lists **Affects catalog results** first: anything that can change w
 
 #### 其他
 
-无。
+- **新增俄语 README（`README.ru.md`）与 `UI_ru` 词典**：三个 README 互相链接；词典与 `UI_zh` 键位一一对应，经 `ctx.locale.register(NS, 'ru', UI_ru)` 注册，宿主把 `ru` 列入 `LOCALE_IDS` 后自动生效。
 
 ### English
 
@@ -26,7 +26,7 @@ None.
 
 #### Other
 
-None.
+- **Russian README (`README.ru.md`) and a `UI_ru` dictionary**: the three READMEs link to each other; the dictionary mirrors `UI_zh` key for key and is registered with `ctx.locale.register(NS, 'ru', UI_ru)`, so it becomes active once the host lists `ru` in `LOCALE_IDS`.
 
 ## 0.2.8 — 2026-11-27
 

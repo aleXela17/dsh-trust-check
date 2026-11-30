@@ -10,7 +10,7 @@ import { TrustReport } from './TrustReport.tsx'
 import { TrustLogo } from './TrustLogo.tsx'
 import { createTrustStore } from './stores.ts'
 import { installSettingsNavIcon } from './settings-nav-icon.ts'
-import { en, zh, type TrustKey } from './locales.ts'
+import { UI_en, UI_ru, UI_zh, type TrustKey } from './locales.ts'
 
 declare module '@deepseek-ai/dsh-client-ui-slots' {
   interface LocaleNamespaceMap {
@@ -55,7 +55,7 @@ function sectionLabel(ctx: ClientContext): string {
     return translated
   }
   const lang = locale?.language ?? locale?.locale ?? ''
-  return lang.toLowerCase().startsWith('en') ? en['settings.nav'] : zh['settings.nav']
+  return lang.toLowerCase().startsWith('en') ? UI_en['settings.nav'] : UI_zh['settings.nav']
 }
 
 /**
@@ -66,7 +66,16 @@ export function apply(ctx: ClientContext): void {
   const handle = createTrustStore()
   const store = () => handle
 
-  ctx.effect(() => ctx.locale.register(NS, { zh, en }), 'dsh-trust-check: dictionaries')
+  ctx.effect(() => ctx.locale.register(NS, { zh: UI_zh, en: UI_en }), 'dsh-trust-check: dictionaries')
+
+  // Russian is registered through the string overload on purpose: `LocaleId` in
+  // dsh-client-locale is a closed union (`LOCALE_IDS = ['zh', 'en']`), so the
+  // typed overload above cannot take a third dictionary without a cast, while
+  // `register(ns, locale, dict)` accepts any locale id as-is. Nothing changes in
+  // the interface until the host lists 'ru' in LOCALE_IDS; the dictionary is
+  // ready and parity-checked against UI_zh, so it lights up on that release
+  // without another edit here.
+  ctx.effect(() => ctx.locale.register(NS, 'ru', UI_ru), 'dsh-trust-check: ru dictionary')
 
   // The section's nav glyph. Before dsh 0.2.2 the shell picked icons from its
   // own ids and a registration had nothing to pass, so this package claimed
