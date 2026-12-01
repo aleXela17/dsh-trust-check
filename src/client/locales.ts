@@ -520,11 +520,11 @@ export const UI_en = {
 /**
  * Russian dictionary, checked complete against the zh key set.
  *
- * Not registered with the locale service: the shipped client locale selects
- * only between `zh` and `en` (`LOCALE_IDS`) and falls back to `en`, so a `ru`
- * dictionary cannot become the active language from inside a plugin. The
- * wording lives here so the Russian page arrives with the host locale instead
- * of being translated again then.
+ * Registered with the locale service through the untyped string overload
+ * (`register(NS, 'ru', UI_ru)` in `index.ts`), so a host that ships `ru` picks
+ * it up without a rebuild here. The shipped client still selects only between
+ * `zh` and `en` (`LOCALE_IDS`) and falls back to `en`, so until the host lists
+ * `ru` the dictionary stays inactive and no visible text changes.
  */
 export const UI_ru = {
   'settings.nav': 'Доверие к плагинам',
